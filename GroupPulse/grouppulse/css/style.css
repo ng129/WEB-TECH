@@ -1,0 +1,1296 @@
+/* =====================================================================
+   1. COLOR & DESIGN VARIABLES
+   ---------------------------------------------------------------------
+   Named values you can reuse anywhere with var(--name).
+   Change one here and it changes everywhere it is used.
+   ===================================================================== */
+:root {
+  --p:   #6546D7;   /* primary purple (main brand color)            */
+  --pd:  #4F32B8;   /* primary dark (darker purple, used on hover)  */
+  --lav: #EEE9FF;   /* lavender (very light purple backgrounds)     */
+  --bg:  #F8F9FC;   /* page background (off-white)                  */
+  --ok:  #22A06B;   /* green: success / good                        */
+  --warn:#F59E0B;   /* amber: warning                               */
+  --bad: #DC4545;   /* red: error / danger                          */
+  --tx:  #1F1B35;   /* main text color (near-black)                 */
+  --mu:  #6B6885;   /* muted text (grey, for less important text)   */
+  --bd:  #E6E3F2;   /* border color (light grey-purple)             */
+  --r:   14px;      /* standard corner radius for cards             */
+  --sh:  0 2px 12px rgba(70, 50, 150, 0.08); /* soft card shadow    */
+}
+
+
+/* =====================================================================
+   2. BASE / RESET
+   ===================================================================== */
+
+/* Make width/height include padding and border (easier sizing). */
+* {
+  box-sizing: border-box;
+}
+
+/* Whole page: no default margin, font, background, text color, spacing. */
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+/* Headings: remove default margins, tighter line spacing. */
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+/* Links: purple, no underline. */
+a {
+  color: var(--p);
+  text-decoration: none;
+}
+
+/* Form controls use the same font and color as the rest of the page (browsers normally give them their own). */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Purple outline when an element is focused with the keyboard (Tab key). */
+:focus-visible {
+  outline: 3px solid rgba(101, 70, 215, 0.45);
+  outline-offset: 2px;
+}
+
+
+/* =====================================================================
+   3. SMALL HELPER CLASSES
+   ===================================================================== */
+
+/* Grey text. */
+.muted {
+  color: var(--mu);
+}
+
+/* Smaller text. */
+
+.small {
+  font-size: 13px;
+}
+
+/* Inside a flex row: take up all remaining space (and allow shrinking). */
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* =====================================================================
+   4. APP LAYOUT (sidebar + top bar + main content)
+   ===================================================================== */
+
+/* Outer wrapper: puts sidebar and main area side by side, at least the full height of the screen. */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Left sidebar: white, 240px wide, stuck to the left edge of the screen from top to bottom. Its items are stacked vertically. "transition" makes it slide smoothly when opened on mobile.*/
+.sidebar {
+  width: 240px;
+  background: #fff;
+  border-right: 1px solid var(--bd);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 30;              /* sits above most other content */
+  transition: transform 0.2s;
+}
+
+/* App name + logo in the sidebar. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--tx);
+  padding: 0 8px;
+}
+
+/* The purple rounded square logo with a letter centered inside. */
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--p);
+  color: #fff;
+  display: grid;
+  place-items: center;      /* centers the content both ways */
+  font-weight: 800;
+}
+
+/* List of navigation links, stacked vertically. */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Sidebar footer: pushed to the bottom (margin-top:auto),with a line above it. */
+.sb-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--bd);
+  padding-top: 12px;
+}
+
+/* One link in the sidebar: icon + text in a row. */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--mu);
+  font-weight: 600;
+}
+
+/* Sidebar link when the mouse is over it: lavender background. */
+.nav-link:hover {
+  background: var(--lav);
+  color: var(--p);
+}
+
+/* The link for the page you are currently on: solid purple. */
+.nav-link.active {
+  background: var(--p);
+  color: #fff;
+}
+
+/* Icon box inside a nav link: fixed width so text lines up. */
+.ico {
+  width: 20px;
+  text-align: center;
+}
+
+/* Main area: pushed right by 240px so it isn't hidden under the sidebar. */
+.main {
+  margin-left: 240px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Top bar: white strip that stays at the top while you scroll (sticky). */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 28px;
+  background: #fff;
+  border-bottom: 1px solid var(--bd);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* Page title in the top bar: takes all free space. */
+.topbar h1 {
+  font-size: 22px;
+  flex: 1;
+}
+
+/* Pill showing the current project name. Long names get cut off with "…". */
+.proj-chip {
+  background: var(--lav);
+  color: var(--pd);
+  padding: 7px 14px;
+  border-radius: 99px;       /* fully rounded ends */
+  font-weight: 600;
+  font-size: 14px;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Hamburger menu button: hidden on big screens (shown on mobile, see bottom). */
+.menu-btn {
+  display: none;
+}
+
+/* Page content area: padding around it, limited max width. */
+.content {
+  padding: 28px;
+  max-width: 1280px;
+}
+
+
+/* =====================================================================
+   5. CARDS & GRIDS
+   ===================================================================== */
+
+/* White box with border, rounded corners and soft shadow. */
+.card {
+  background: #fff;
+  border: 1px solid var(--bd);
+  border-radius: var(--r);
+  padding: 20px;
+  box-shadow: var(--sh);
+}
+
+/* Warning version of a card: yellowish border and background. */
+.card-warn {
+  border-color: #F8D58F;
+  background: #FFFBF2;
+}
+
+/* Card header: title on the left, something (e.g. button) on the right. */
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.card-head h2 {
+  font-size: 17px;
+}
+
+/* Basic grid with 16px spacing between items. */
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+/* Grid of stat boxes: as many columns as fit, each at least 150px. */
+.g-stats {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+/* Two-column-ish grid: columns at least 340px wide. */
+.g-2 {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+/* Grid of cards: columns at least 290px wide.
+   (auto-fill keeps empty column slots; auto-fit stretches items.) */
+.g-cards {
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+}
+
+/* Vertical stack: every child except the first gets 16px space above it. */
+.stack > * + * {
+  margin-top: 16px;
+}
+
+/* A statistic box (big number + label). */
+.stat {
+  padding: 16px 18px;
+}
+
+/* The big number. */
+.stat-val {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--p);
+}
+
+/* The small label under the number. */
+.stat-lbl {
+  color: var(--mu);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Colored number variants: green, amber, red. */
+.stat.ok .stat-val {
+  color: var(--ok);
+}
+
+.stat.warn .stat-val {
+  color: var(--warn);
+}
+
+.stat.bad .stat-val {
+  color: var(--bad);
+}
+
+/* Page header: title on the left, buttons on the right; wraps on small screens. */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+/* Subtitle text under the page title. */
+.page-head p {
+  margin: 2px 0 0;
+  color: var(--mu);
+}
+
+
+/* =====================================================================
+   6. BUTTONS
+   ===================================================================== */
+
+/* Default button: white with border, rounded, bold text.
+   Background and shadow animate smoothly on hover. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+  background: var(--lav);
+}
+
+/* Main action button: solid purple. */
+.btn.primary {
+  background: var(--p);
+  border-color: var(--p);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: var(--pd);
+}
+
+/* Dangerous action (e.g. delete): solid red. */
+.btn.danger {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #fff;
+}
+
+.btn.danger:hover {
+  background: #B83434;
+}
+
+/* Softer danger button: white with red text. */
+.btn.ghost-danger {
+  color: var(--bad);
+}
+
+.btn.ghost-danger:hover {
+  background: #FDECEC;
+}
+
+/* Size variants. */
+.btn.small {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.btn.lg {
+  padding: 14px 26px;
+  font-size: 16px;
+}
+
+/* Button that is just an icon: no border, no background. */
+.icon-btn {
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.icon-btn:hover {
+  background: var(--lav);
+}
+
+/* Row of buttons, aligned to the right by default. */
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+/* ...or centered. */
+.actions.center {
+  justify-content: center;
+}
+
+/* ...or on the left. */
+.actions.left {
+  justify-content: flex-start;
+}
+
+
+/* =====================================================================
+   7. BADGES & AVATAR
+   ===================================================================== */
+
+/* Small rounded label (e.g. "Done", "High"). */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Badge colors: green, amber, red, purple, grey. */
+.b-ok {
+  background: #DDF4EA;
+  color: #12754B;
+}
+
+.b-warn {
+  background: #FEEDCB;
+  color: #9A6200;
+}
+
+.b-bad {
+  background: #FBE0E0;
+  color: #B02A2A;
+}
+
+.b-info {
+  background: var(--lav);
+  color: var(--pd);
+}
+
+.b-muted {
+  background: #ECEBF3;
+  color: #5A5775;
+}
+
+/* Round avatar circle with initials centered. "flex:none" stops it shrinking. */
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--lav);
+  color: var(--pd);
+  display: inline-grid;
+  place-items: center;
+  font-weight: 800;
+  flex: none;
+}
+
+
+/* =====================================================================
+   8. PROGRESS BAR
+   ===================================================================== */
+
+/* The empty track (light purple). */
+.progress {
+  height: 10px;
+  background: var(--lav);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+/* The filled part. Its width is set in the HTML/JS; it animates when it changes. */
+.progress-fill {
+  height: 100%;
+  background: var(--p);
+  border-radius: 99px;
+  transition: width 0.4s;
+}
+
+/* Fill colors: green, amber, red. */
+.progress-fill.ok {
+  background: var(--ok);
+}
+
+.progress-fill.warn {
+  background: var(--warn);
+}
+
+.progress-fill.bad {
+  background: var(--bad);
+}
+
+
+/* =====================================================================
+   9. FORMS
+   ===================================================================== */
+
+/* A form: fields stacked vertically with 14px between them. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Two fields side by side inside a form. */
+.form .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* One field: label above the input. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Field label text. */
+.lbl {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Small hint text under a field. */
+.field small {
+  color: var(--mu);
+}
+
+/* All inputs, dropdowns and text areas: full width, padded, rounded border. */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #D3CEE8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* Purple border when you click into one. */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--p);
+}
+
+/* Text areas: at least 80px tall, user can resize only up/down. */
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Red error box shown above a form. */
+.form-error {
+  background: #FDECEC;
+  color: #B02A2A;
+  border: 1px solid #F3C1C1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Make sure the error box really hides when it has the "hidden" attribute
+   (otherwise display rules could override it). */
+.form-error[hidden] {
+  display: none;
+}
+
+/* Row of filter dropdowns above a list. */
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+/* Filter dropdowns: not full width, but at least 160px. */
+.filters select {
+  width: auto;
+  min-width: 160px;
+}
+
+
+/* =====================================================================
+   10. MODAL (pop-up dialog) & TOAST (small notification)
+   ===================================================================== */
+
+/* Dark see-through layer covering the whole screen, with the modal centered. */
+.backdrop {
+  position: fixed;
+  inset: 0;                 /* same as top/right/bottom/left: 0 */
+  background: rgba(31, 27, 53, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 100;             /* above everything in the app */
+  overflow: auto;
+}
+
+/* The white dialog box itself. Scrolls if taller than the screen. */
+.modal {
+  background: #fff;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 520px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  max-height: 94vh;
+  overflow: auto;
+}
+
+/* Modal header: title on the left, close button on the right. */
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modal-head h3 {
+  font-size: 19px;
+}
+
+/* Container for toasts, fixed in the bottom-right corner. */
+#toasts {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;             /* above even the modal */
+}
+
+/* One toast message: dark box with white text. */
+.toast {
+  background: var(--tx);
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 10px;
+  box-shadow: var(--sh);
+  font-weight: 600;
+}
+
+/* Error toast: red. */
+.toast.bad {
+  background: var(--bad);
+}
+
+
+/* =====================================================================
+   11. EMPTY STATE ("nothing here yet" box)
+   ===================================================================== */
+
+/* Centered box with a dashed border. */
+.empty {
+  text-align: center;
+  padding: 48px 20px;
+  background: #fff;
+  border: 2px dashed #D3CEE8;
+  border-radius: var(--r);
+}
+
+/* Big emoji/icon. */
+.empty-ico {
+  font-size: 40px;
+}
+
+.empty h3 {
+  margin: 8px 0 4px;
+}
+
+.empty p {
+  color: var(--mu);
+  margin: 0 0 16px;
+}
+
+
+/* =====================================================================
+   12. LIST ROWS
+   ===================================================================== */
+
+/* One row in a list, with a line above it. */
+.row-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--bd);
+  flex-wrap: wrap;
+}
+
+/* No line above the first row. */
+.row-item:first-of-type {
+  border-top: 0;
+}
+
+/* Dropdowns inside a row: fixed width. */
+.row-item select {
+  width: 170px;
+}
+
+
+/* =====================================================================
+   13. TEAM PAGE (member cards)
+   ===================================================================== */
+
+/* Top of a member card: avatar + name in a row. */
+.member-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.member-top h3 {
+  font-size: 17px;
+}
+
+/* Row of small statistics, with lines above and below. */
+.member-stats {
+  display: flex;
+  gap: 18px;
+  margin: 12px 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--bd);
+  border-bottom: 1px solid var(--bd);
+}
+
+/* The number in each statistic: on its own line, large and purple. */
+.member-stats b {
+  display: block;
+  font-size: 20px;
+  color: var(--p);
+}
+
+
+/* =====================================================================
+   14. TASK BOARD (3 columns, like Kanban: To do / Doing / Done)
+   ===================================================================== */
+
+/* Three equal columns. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* One column: light purple background. */
+.col {
+  background: #F1EEFB;
+  border-radius: var(--r);
+  padding: 12px;
+  min-height: 120px;
+}
+
+/* Column title on the left, count on the right. */
+.col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px 10px;
+  font-weight: 700;
+}
+
+/* One task card: white, with a thick colored stripe on the left. */
+.task {
+  background: #fff;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--sh);
+  border-left: 4px solid var(--p);
+}
+
+/* Stripe color by priority: High = red, Medium = amber, Low = green. */
+.task.p-High {
+  border-left-color: var(--bad);
+}
+
+.task.p-Medium {
+  border-left-color: var(--warn);
+}
+
+.task.p-Low {
+  border-left-color: var(--ok);
+}
+
+/* Task title. */
+.task h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+/* Task description. */
+.task p {
+  margin: 0 0 8px;
+  color: var(--mu);
+  font-size: 13px;
+}
+
+/* Row of small badges/tags. */
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+/* Two small controls side by side inside a task. */
+.task .inline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+/* Smaller dropdowns inside tasks. */
+.task select {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+
+/* =====================================================================
+   15. BAR CHART (e.g. workload per person)
+   ===================================================================== */
+
+/* One chart row: name (130px) | bar (rest) | value (60px). */
+.chart-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 60px;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+/* Name column: long names get cut off with "…". */
+.chart-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Background track the bar sits on. */
+.track {
+  position: relative;
+  height: 28px;
+  background: #F1EEFB;
+  border-radius: 8px;
+}
+
+/* The bar (its width is set in HTML/JS). Always at least 2px visible. */
+.bar {
+  height: 100%;
+  border-radius: 8px;
+  background: var(--p);
+  min-width: 2px;
+}
+
+/* Bar colors: too high = red, too low = amber, fine = green. */
+.bar.high {
+  background: var(--bad);
+}
+
+.bar.low {
+  background: var(--warn);
+}
+
+.bar.ok {
+  background: var(--ok);
+}
+
+/* Dashed vertical line marking a target value on the track. */
+.mark {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  border-left: 2px dashed var(--tx);
+}
+
+/* Threshold marker: red dashed line. */
+.mark.thr {
+  border-color: var(--bad);
+}
+
+/* Legend under the chart explaining the colors. */
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--mu);
+  margin-top: 8px;
+}
+
+/* Small colored square in the legend. */
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+/* Alert message box. */
+.alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* Alert colors: amber, red, green, purple. */
+.alert.warn {
+  background: #FEF3D8;
+  color: #8A5A00;
+}
+
+.alert.bad {
+  background: #FBE0E0;
+  color: #9C2323;
+}
+
+.alert.ok {
+  background: #DDF4EA;
+  color: #12754B;
+}
+
+.alert.info {
+  background: var(--lav);
+  color: var(--pd);
+}
+
+/* A detail line (e.g. a deadline row), with a line above it. */
+.dl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--bd);
+  flex-wrap: wrap;
+}
+
+/* No line above the first one. */
+.dl:first-child {
+  border-top: 0;
+}
+
+
+/* =====================================================================
+   16. TIMELINE (activity history)
+   ===================================================================== */
+
+/* The vertical line on the left that all items hang off. */
+.timeline {
+  position: relative;
+  margin-left: 14px;
+  padding-left: 26px;
+  border-left: 2px solid var(--bd);
+}
+
+/* One event box. */
+.tl-item {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+/* Round icon placed on the vertical line (moved 44px to the left of the box). */
+.tl-dot {
+  position: absolute;
+  left: -44px;
+  top: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--lav);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  border: 3px solid var(--bg);   /* ring in page color so it "cuts" the line */
+}
+
+/* Small grey info line under the event (time, person, etc.). */
+.tl-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 4px;
+  color: var(--mu);
+  font-size: 13px;
+}
+
+
+/* =====================================================================
+   17. LANDING PAGE (public home page)
+   ===================================================================== */
+
+/* Top navigation bar: logo left, links right; sticks to the top. */
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 6vw;          /* 6vw = 6% of the screen width */
+  background: #fff;
+  border-bottom: 1px solid var(--bd);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* The group of links in the nav bar. */
+.site-nav .links {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Normal nav links (but not the ones styled as buttons). */
+.site-nav .links a:not(.btn) {
+  padding: 8px 12px;
+  color: var(--mu);
+  font-weight: 600;
+}
+
+/* Big intro section: text (wider) on the left, picture on the right,
+   lavender-to-white gradient background. */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 70px 6vw;
+  background: linear-gradient(135deg, var(--lav), #F8F9FC 70%);
+}
+
+/* Hero headline: grows with screen size, between 32px and 52px. */
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--mu);
+  max-width: 560px;
+}
+
+/* Box showing a formula in a code-style font. */
+.formula {
+  font-family: Consolas, monospace;
+  background: var(--lav);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+/* Generic landing page section. */
+.section {
+  padding: 56px 6vw;
+}
+
+.section h2 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+/* Intro paragraph directly under a section heading. */
+.section > p.lead {
+  color: var(--mu);
+  margin: 0 0 26px;
+}
+
+/* Feature card: icon box. */
+.feature .f-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--lav);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+/* Feature card: title. */
+.feature h3 {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+/* Feature card: description. */
+.feature p {
+  margin: 0;
+  color: var(--mu);
+  font-size: 14px;
+}
+
+/* Row of tool buttons. */
+.tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+/* Dark footer at the bottom of the page. */
+.footer {
+  background: #1F1B35;
+  color: #CFCBE6;
+  padding: 30px 6vw;
+  text-align: center;
+}
+
+.footer b {
+  color: #fff;
+}
+
+/* Project card: title. */
+.proj h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+/* Project card: description, with a minimum height so cards line up. */
+.proj .desc {
+  color: var(--mu);
+  font-size: 14px;
+  min-height: 42px;
+  margin: 0 0 12px;
+}
+
+/* Project card: small info line (left and right). */
+.proj-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--mu);
+  margin: 8px 0 14px;
+}
+
+
+/* =====================================================================
+   18. MOBILE / SMALL SCREENS (900px wide or less)
+   ---------------------------------------------------------------------
+   Everything inside this block only applies on narrow screens.
+   ===================================================================== */
+@media (max-width: 900px) {
+
+  /* Sidebar is hidden off the left edge of the screen... */
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  /* ...and slides in when it gets the "open" class (set by JS). */
+  .sidebar.open {
+    transform: none;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Main area no longer needs room for the sidebar. */
+  .main {
+    margin-left: 0;
+  }
+
+  /* Show the hamburger menu button. */
+  .menu-btn {
+    display: block;
+  }
+
+  /* Less padding to save space. */
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  /* Task board: one column instead of three. */
+  .board {
+    grid-template-columns: 1fr;
+  }
+
+  /* Hero: text and picture stacked, less padding. */
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 44px 6vw;
+  }
+
+  /* Chart: narrower name and value columns. */
+  .chart-row {
+    grid-template-columns: 90px 1fr 50px;
+  }
+
+  /* Two-column grid becomes one column. */
+  .g-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Side-by-side form fields become stacked. */
+  .form .two {
+    grid-template-columns: 1fr;
+  }
+
+  /* Hide the project name pill. */
+  .proj-chip {
+    display: none;
+  }
+}
+
+
+/* =====================================================================
+   19. ACCESSIBILITY: REDUCED MOTION
+   ---------------------------------------------------------------------
+   If the user has asked their device for less animation,
+   turn off all transitions.
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+
+/* =====================================================================
+   20. STYLESHEET-LOADED CHECK
+   ---------------------------------------------------------------------
+   Each page has a "CSS failed to load" message with this class.
+   When this file loads, the message is hidden. If the file fails to
+   load, this rule doesn't exist, so the message stays visible.
+   ===================================================================== */
+.gp-css-check {
+  display: none !important;
+}
+

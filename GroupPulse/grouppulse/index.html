@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroupPulse - Group Project Fairness Tracker</title>
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div class="gp-css-check" role="alert" style="display:block;margin:16px;padding:14px 18px;border:2px solid #DC4545;border-radius:10px;background:#FDECEC;color:#9C2323;font:600 15px/1.5 Segoe UI,Arial,sans-serif">The stylesheet <code>css/style.css</code> could not be loaded. Extract the whole ZIP file first, keep the <code>css</code> and <code>js</code> folders next to this page, then open <code>index.html</code> again (or http://localhost/grouppulse/ with XAMPP).</div>
+<header class="site-nav">
+  <a class="brand" href="index.html"><span class="logo">G</span><span>GroupPulse</span></a>
+  <nav class="links">
+    <a href="#features">Features</a>
+    <a href="#projects">Projects</a>
+    <a href="dashboard.html">Dashboard</a>
+    <button class="btn primary" id="navCreate" type="button">Create project</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>See who is carrying the workload before it becomes a problem.</h1>
+    <p>GroupPulse helps student teams split tasks, track deadlines and spot uneven workloads early, so group projects stay fair and on time.</p>
+    <div class="actions left" style="margin-top:22px">
+      <button class="btn primary lg" id="heroCreate" type="button">Create project</button>
+      <button class="btn lg" id="heroDemo" type="button">Try with demo data</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2 style="font-size:18px">How fairness is measured</h2>
+    <p style="font-size:15px;margin:8px 0">Each member's workload is the total estimated hours of the tasks assigned to them.</p>
+    <div class="formula">Average = total assigned hours ÷ members</div>
+    <div class="formula">Warning when a member &gt; 150% of average</div>
+    <p class="small muted" style="margin:0">GroupPulse measures estimated assigned workload, not actual contribution or effort.</p>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <h2>Everything a team needs to stay fair</h2>
+  <p class="lead">Built with HTML, CSS, JavaScript and PHP. Your data is saved in a MySQL database.</p>
+  <div class="grid g-cards" id="featureGrid"></div>
+</section>
+
+<section class="section" id="projects" style="background:#fff">
+  <h2>Your projects</h2>
+  <p class="lead">Create several projects and switch between them. Every page uses the project you open.</p>
+  <div class="tools">
+    <button class="btn primary" id="newProject" type="button">New project</button>
+    <button class="btn" id="loadDemo" type="button">Load demo data</button>
+    <button class="btn" id="clearDemo" type="button">Clear demo data</button>
+    <button class="btn ghost-danger" id="resetAll" type="button">Reset all data</button>
+  </div>
+  <div id="projectGrid" class="grid g-cards"></div>
+</section>
+
+<footer class="footer"><b>GroupPulse</b> · Web Technologies course project · Data is saved in a MySQL database through PHP (or in this browser's LocalStorage when opened without a server).</footer>
+
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+<script src="js/storage.js"></script>
+<script src="js/common.js"></script>
+<script src="js/projects.js"></script>
+</body>
+</html>
